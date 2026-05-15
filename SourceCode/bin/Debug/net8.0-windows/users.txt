@@ -1,0 +1,7 @@
+inedit|Employee|$2a$11$n75//tDWI6smtaj.SB9OT.dSkIB/KE7nc2hEGiKucG4e0HF8hqOVO|0||||||
+kirill|Customer|$2a$11$bvOz8Z6/GVs6uuhhas3ep.LLXiffDOlF4m3GT.vWoF2Bil2p8uWF.|0||||||
+kot|Customer|$2a$11$MwWO4ULCjgcod0TaS4trR.BHcx3tYvLYQ5HM/v3EO1qFkLM8aDvlG|0|Kirka|hor||89556423312|kot@gmail.com|1252351
+ko2t|Customer|$2a$11$2DCRvkgZ83qaaydQM0vkIetYLW5pr15d1jUQjHiS8KPJkNY7MRKc2|0|kir|hfghgf||23432432432|ko2t@gmail.com|6256245
+4325342|Employee|$2a$11$Ra4dAzbOaAvDc.jwT/dRmuvArd/r/bo6iW0U4Qb41zbT8RH/1iKva|0|Jib|dsa|Jibrony|4325342|lola@gmail.com|34565436347
+ыврфагщфвы|Customer|$2a$11$wPojlpJsKL3Yjsu33aPq7e1bkSSB0/vURuuXRXUqAMM.B3w/HlSFm|0|534543|уавпав||выавы|ыврфагщфвы|аыфваыфввы
+kol|Customer|$2a$11$k77xf7XzCKYfUA3jTYkmdOCBqY1MgxIe.O3IiczYcno1ycu5474PG|0|reger|gerge||+79207755443|kol@gmail.com|1523456654

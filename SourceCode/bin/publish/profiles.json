@@ -1,0 +1,38 @@
+[
+  {
+    "Username": "\u0410\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0430\u0442\u043E\u0440",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-04-27T13:08:47.2895718+03:00",
+    "TotalWorkedMinutes": 0
+  },
+  {
+    "Username": "",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-04-27T13:34:47.5864894+03:00",
+    "TotalWorkedMinutes": 7
+  },
+  {
+    "Username": "inedit",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-04-27T13:36:48.0612386+03:00",
+    "TotalWorkedMinutes": 1044
+  },
+  {
+    "Username": "kira",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-05-14T18:42:09.3331291+03:00",
+    "TotalWorkedMinutes": 202
+  }
+]

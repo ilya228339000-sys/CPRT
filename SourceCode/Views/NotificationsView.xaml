@@ -1,0 +1,120 @@
+<UserControl x:Class="AutoPartsApp.Views.NotificationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок + кнопки -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="🔔 Уведомления" FontSize="14" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <Border Background="#E53935" CornerRadius="10" Padding="8,2" Margin="0,0,12,0"
+                    VerticalAlignment="Center">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding UnreadCount}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding UnreadCount, StringFormat='Новых: {0}'}"
+                           Foreground="White" FontSize="11" FontWeight="Bold"/>
+            </Border>
+            <Button Content="✅ Подтвердить заказ" Padding="10,4" Margin="0,0,6,0" Cursor="Hand"
+                    Background="#2E7D32" Foreground="White"
+                    Command="{Binding ConfirmOrderCommand}"/>
+            <Button Content="👁 Прочитано" Padding="10,4" Margin="0,0,6,0" Cursor="Hand"
+                    Command="{Binding MarkReadCommand}"/>
+            <Button Content="✓ Все прочитаны" Padding="10,4" Margin="0,0,6,0" Cursor="Hand"
+                    Command="{Binding MarkAllReadCommand}"/>
+            <Button Content="🗑 Удалить" Padding="10,4" Cursor="Hand"
+                    Background="#C62828" Foreground="White"
+                    Command="{Binding DeleteCommand}"/>
+        </StackPanel>
+
+        <!-- Список уведомлений -->
+        <ListBox Grid.Row="1"
+                 ItemsSource="{Binding Items}"
+                 SelectedItem="{Binding Selected}"
+                 BorderBrush="#DDDDDD" BorderThickness="1"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsRead}" Value="False">
+                            <Setter Property="Background" Value="#E3F2FD"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12,10" BorderBrush="#EEEEEE" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Индикатор непрочитанного -->
+                            <Ellipse Grid.Column="0" Width="8" Height="8" Margin="0,0,10,0"
+                                     VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="Transparent"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRead}" Value="False">
+                                                <Setter Property="Fill" Value="#1565C0"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+
+                            <!-- Текст -->
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Message}" FontSize="12" TextWrapping="Wrap"
+                                           Foreground="#444" Margin="0,3,0,0"/>
+                                <TextBlock Text="{Binding OrderNumber, StringFormat='Заказ: {0}'}"
+                                           FontSize="11" Foreground="#1565C0" Margin="0,2,0,0">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding OrderNumber}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <!-- Время -->
+                            <TextBlock Grid.Column="2" Text="{Binding CreatedAt, StringFormat=HH:mm}"
+                                       FontSize="11" Foreground="Gray" VerticalAlignment="Top" Margin="8,0,0,0"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Статус-бар -->
+        <TextBlock Grid.Row="2" Margin="0,4,0,0"
+                   Text="{Binding Items.Count, StringFormat='Всего уведомлений: {0}'}"
+                   Foreground="Gray" FontSize="11"/>
+    </Grid>
+</UserControl>

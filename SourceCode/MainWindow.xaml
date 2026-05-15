@@ -1,0 +1,170 @@
+<Window x:Class="AutoPartsApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AutoPartsApp.ViewModels"
+        xmlns:views="clr-namespace:AutoPartsApp.Views"
+        xmlns:controls="clr-namespace:AutoPartsApp.Controls"
+        Title="Автозапчасти" Height="680" Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Q" Modifiers="Ctrl+Alt" Command="{Binding ForceCloseCommand}"/>
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:PartsViewModel}">
+            <views:PartsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SuppliersViewModel}">
+            <views:SuppliersView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OrdersViewModel}">
+            <views:OrdersView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StockViewModel}">
+            <views:StockView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ThemeViewModel}">
+            <views:ThemeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AdminViewModel}">
+            <views:AdminView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CustomerOrderViewModel}">
+            <views:CustomerOrderView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NotificationsViewModel}">
+            <views:NotificationsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProfileViewModel}">
+            <views:ProfileView />
+        </DataTemplate>
+
+        <Style x:Key="NavButtonStyle" TargetType="Button" BasedOn="{StaticResource AnimatedNavButtonStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="{DynamicResource AppBackground}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="195"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource SidebarBackground}"
+                BorderBrush="{DynamicResource SidebarBorder}"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+                <!-- App title -->
+                <StackPanel DockPanel.Dock="Top" Margin="12,16,12,12">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
+                        <controls:AnimatedWheel Width="40" Height="40" Margin="0,0,8,0"/>
+                        <TextBlock Text="🔧 Автозапчасти"
+                                   FontSize="15" FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryText}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding WelcomeText}"
+                               FontSize="11" Foreground="{DynamicResource SecondaryText}"
+                               Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Separator DockPanel.Dock="Top" Margin="8,0,8,6"
+                           Background="{DynamicResource BorderColor}"/>
+
+                <!-- Navigation -->
+                <StackPanel DockPanel.Dock="Top">
+                    <!-- Клиент -->
+                    <Button Content="🛒  Оформить заказ"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowCustomerOrderCommand}"
+                            Visibility="{Binding IsCustomer, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Сотрудник -->
+                    <Button Content="🔧  Запчасти"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowPartsCommand}"
+                            Visibility="{Binding IsEmployee, Converter={StaticResource BoolToVisibility}}"/>
+                    <Button Content="🏭  Поставщики"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowSuppliersCommand}"
+                            Visibility="{Binding IsEmployee, Converter={StaticResource BoolToVisibility}}"/>
+                    <Button Content="📦  Заказы"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowOrdersCommand}"
+                            Visibility="{Binding IsEmployee, Converter={StaticResource BoolToVisibility}}"/>
+                    <Button Content="🏪  Склад"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowStockCommand}"
+                            Visibility="{Binding IsEmployee, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Уведомления (сотрудник) -->
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowNotificationsCommand}"
+                            Visibility="{Binding IsEmployee, Converter={StaticResource BoolToVisibility}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔔  Уведомления" VerticalAlignment="Center"/>
+                            <Border Background="#E53935" CornerRadius="8" Padding="5,1" Margin="6,0,0,0"
+                                    VerticalAlignment="Center">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding NotificationCount}" Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding NotificationCount}" Foreground="White"
+                                           FontSize="10" FontWeight="Bold"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    <!-- Администратор -->
+                    <Button Content="👑  Администрирование"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowAdminCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Личный кабинет (сотрудник) -->
+                    <Button Content="👤  Личный кабинет"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowProfileCommand}"
+                            Visibility="{Binding IsEmployee, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+
+                <!-- Bottom -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,8">
+                    <Separator Margin="8,4,8,4" Background="{DynamicResource BorderColor}"/>
+                    <Button Content="🎨  Оформление"
+                            Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding ShowThemeCommand}"/>
+                    <Button Content="🔄  Переподключить"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="RetryConnection_Click"/>
+                    <Button Content="🚪  Выйти"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="Logout_Click"/>
+                    <Button Content="❌  Закрыть приложение"
+                            Style="{StaticResource NavButtonStyle}"
+                            Click="ForceClose_Click"
+                            Background="#E53935"
+                            Foreground="White"
+                            ToolTip="Мгновенно закрыть приложение без сохранения"/>
+                    
+                    <!-- Developer credit -->
+                    <TextBlock Text="разработал ki6x.ind"
+                               FontSize="9" Foreground="{DynamicResource SecondaryText}"
+                               HorizontalAlignment="Center" Margin="0,8,0,0"
+                               Opacity="0.7"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Column="1" Background="{DynamicResource ContentBackground}">
+            <controls:AnimatedContentControl Content="{Binding CurrentView}" 
+                                           AnimationService="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=Tag}"/>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,56 @@
+[
+  {
+    "Username": "inedit",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "C:\\Users\\Nikita\\AutoPartsApp\\bin\\Debug\\net8.0-windows\\avatars\\inedit.png",
+    "LoginTime": "2026-04-26T20:58:57.8231183+03:00",
+    "TotalWorkedMinutes": 8
+  },
+  {
+    "Username": "kot",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-05-14T21:56:01.9515118+03:00",
+    "TotalWorkedMinutes": 9
+  },
+  {
+    "Username": "\u044B\u0432\u0440\u0444\u0430\u0433\u0449\u0444\u0432\u044B",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-05-14T22:32:55.5896379+03:00",
+    "TotalWorkedMinutes": 0
+  },
+  {
+    "Username": "",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-05-14T22:43:40.6975691+03:00",
+    "TotalWorkedMinutes": 7
+  },
+  {
+    "Username": "kol",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-05-15T09:42:01.7000802+03:00",
+    "TotalWorkedMinutes": 1
+  },
+  {
+    "Username": "4325342",
+    "FullName": "",
+    "Email": "",
+    "Phone": "",
+    "AvatarPath": "",
+    "LoginTime": "2026-05-15T09:43:14.0839558+03:00",
+    "TotalWorkedMinutes": 302
+  }
+]
